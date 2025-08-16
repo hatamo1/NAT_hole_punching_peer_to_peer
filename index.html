@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>P2P Demo (WebRTC, manual signaling)</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app">
+      <h1>P2P Demo (WebRTC DataChannel)</h1>
+      <p class="note">No rendezvous server. Exchange the blobs below via any out-of-band channel (e.g., chat). Uses public STUN only. Some NATs will fail without TURN.</p>
+
+      <section class="setup">
+        <div class="role">
+          <label>
+            <input type="radio" name="role" value="initiator" checked>
+            Initiator (creates offer)
+          </label>
+          <label>
+            <input type="radio" name="role" value="responder">
+            Responder (receives offer, creates answer)
+          </label>
+        </div>
+
+        <div class="controls">
+          <button id="btnCreateOffer">Create Offer</button>
+          <button id="btnCreateAnswer">Create Answer</button>
+          <button id="btnSetRemote">Set Remote</button>
+          <button id="btnReset" class="secondary">Reset</button>
+        </div>
+
+        <div class="io">
+          <div class="io-col">
+            <label for="localBlob">Your blob (share this)</label>
+            <textarea id="localBlob" placeholder="Click Create Offer or Create Answer to generate" readonly></textarea>
+            <button id="btnCopyLocal" class="secondary">Copy</button>
+          </div>
+          <div class="io-col">
+            <label for="remoteBlob">Peer blob (paste here)</label>
+            <textarea id="remoteBlob" placeholder="Paste peer's offer/answer here"></textarea>
+          </div>
+        </div>
+
+        <div class="status">
+          <div><strong>ICE gathering:</strong> <span id="iceStatus">-</span></div>
+          <div><strong>Connection:</strong> <span id="connStatus">-</span></div>
+          <div><strong>DataChannel:</strong> <span id="dcStatus">-</span></div>
+          <div><strong>Selected candidate pair:</strong> <span id="candPair">-</span></div>
+        </div>
+      </section>
+
+      <section class="chat">
+        <h2>Chat</h2>
+        <div id="messages" class="messages"></div>
+        <div class="chat-input">
+          <input id="chatInput" type="text" placeholder="Type a message" />
+          <button id="btnSend" disabled>Send</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
+
